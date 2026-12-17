@@ -1,0 +1,57 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: which xcodegen || brew install xcodegen
+
+      - name: Normalize AppIcon to 1024x1024 PNG
+        run: |
+          ICON="Reads/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          sips -s format png -z 1024 1024 "$ICON" --out "$ICON"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift Package dependencies
+        run: xcodebuild -resolvePackageDependencies -project Reads.xcodeproj -scheme Reads
+
+      - name: Build unsigned app bundle
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Reads.xcodeproj \
+            -scheme Reads \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Reads.app Payload/
+          zip -r Reads-unsigned.ipa Payload
+          rm -rf Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reads-unsigned-ipa
+          path: Reads-unsigned.ipa
+          retention-days: 30
