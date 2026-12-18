@@ -29,7 +29,7 @@ enum FeedDiscovery {
         config.timeoutIntervalForRequest = 15
         config.timeoutIntervalForResource = 25
         config.httpAdditionalHeaders = [
-            "User-Agent": "Reads/1.0 (iOS RSS Reader)",
+            "User-Agent": "Croissant/1.0 (iOS RSS Reader)",
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8"
         ]
         return URLSession(configuration: config)

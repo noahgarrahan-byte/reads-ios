@@ -26,14 +26,14 @@ jobs:
         run: xcodegen generate
 
       - name: Resolve Swift Package dependencies
-        run: xcodebuild -resolvePackageDependencies -project Reads.xcodeproj -scheme Reads
+        run: xcodebuild -resolvePackageDependencies -project Croissant.xcodeproj -scheme Croissant
 
       - name: Build unsigned app bundle
         run: |
           set -o pipefail
           xcodebuild build \
-            -project Reads.xcodeproj \
-            -scheme Reads \
+            -project Croissant.xcodeproj \
+            -scheme Croissant \
             -sdk iphoneos \
             -destination "generic/platform=iOS" \
             -configuration Release \
@@ -45,13 +45,13 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Reads.app Payload/
-          zip -r Reads-unsigned.ipa Payload
+          cp -R build/Build/Products/Release-iphoneos/Croissant.app Payload/
+          zip -r Croissant-unsigned.ipa Payload
           rm -rf Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Reads-unsigned-ipa
-          path: Reads-unsigned.ipa
+          name: Croissant-unsigned-ipa
+          path: Croissant-unsigned.ipa
           retention-days: 30

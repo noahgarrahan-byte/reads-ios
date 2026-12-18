@@ -2,7 +2,7 @@ import BackgroundTasks
 import Foundation
 
 enum BackgroundRefreshManager {
-    static let taskIdentifier = "com.local.reads.refresh"
+    static let taskIdentifier = "com.local.croissant.refresh"
 
     static func register() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in

@@ -15,7 +15,7 @@ actor FeedSyncService {
         config.timeoutIntervalForResource = 30
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         config.httpAdditionalHeaders = [
-            "User-Agent": "Reads/1.0 (iOS RSS Reader)",
+            "User-Agent": "Croissant/1.0 (iOS RSS Reader)",
             "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9"
         ]
         return URLSession(configuration: config)

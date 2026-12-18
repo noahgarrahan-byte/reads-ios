@@ -1,4 +1,4 @@
-# Reads (iOS)
+# Croissant (iOS)
 
 A minimal, offline-first RSS & Atom reader for iPhone built with SwiftUI, SQLite (`GRDB`), and `SwiftSoup`.
 
@@ -21,12 +21,12 @@ Reads uses **XcodeGen** ([project.yml](project.yml)) and **GitHub Actions** ([.g
    git push -u origin main
    ```
 3. On GitHub, open **Actions → Build Unsigned IPA** (runs automatically on push, or click **Run workflow**).
-4. When the workflow finishes, download the **`Reads-unsigned-ipa`** artifact and unzip it to get `Reads-unsigned.ipa`.
+4. When the workflow finishes, download the **`Croissant-unsigned-ipa`** artifact and unzip it to get `Croissant-unsigned.ipa`.
 
 ## Installing on iPhone with SideStore
-1. Transfer `Reads-unsigned.ipa` to your iPhone (e.g., via iCloud Drive, local transfer, or Files).
+1. Transfer `Croissant-unsigned.ipa` to your iPhone (e.g., via iCloud Drive, local transfer, or Files).
 2. Ensure your SideStore VPN (WireGuard) is active if refreshing/installing away from a computer.
-3. Open **SideStore → My Apps → `+`** and select `Reads-unsigned.ipa`.
+3. Open **SideStore → My Apps → `+`** and select `Croissant-unsigned.ipa`.
 4. SideStore signs the app with your free Apple ID certificate (valid for 7 days and refreshable over Wi-Fi inside SideStore).
 
-> **Note on Free Apple ID Limits:** Apple limits free developer accounts to **3 active sideloaded apps** at once (SideStore counts as 1). If you also keep `VergeReader` installed, Reads will use the 3rd slot.
+> **Note on Free Apple ID Limits:** Apple limits free developer accounts to **3 active sideloaded apps** at once (SideStore counts as 1). If you also keep `VergeReader` installed, Croissant will use the 3rd slot.

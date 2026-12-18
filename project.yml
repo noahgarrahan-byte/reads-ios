@@ -1,4 +1,4 @@
-name: Reads
+name: Croissant
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
@@ -14,7 +14,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
 targets:
-  Reads:
+  Croissant:
     type: application
     platform: iOS
     sources:
@@ -24,7 +24,7 @@ targets:
     info:
       path: Reads/Info.plist
       properties:
-        CFBundleDisplayName: Reads
+        CFBundleDisplayName: Croissant
         CFBundleName: $(PRODUCT_NAME)
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleShortVersionString: "1.0"
@@ -40,13 +40,13 @@ targets:
         UIBackgroundModes:
           - fetch
         BGTaskSchedulerPermittedIdentifiers:
-          - com.local.reads.refresh
+          - com.local.croissant.refresh
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.reads
-        PRODUCT_NAME: Reads
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.croissant
+        PRODUCT_NAME: Croissant
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SUPPORTS_MACCATALYST: NO
